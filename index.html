@@ -329,6 +329,54 @@ nav.tabs button[aria-current="page"]{color:var(--em-ink);background:var(--em)}
 .banner svg{width:30px;height:30px;flex:none}
 .banner div{flex:1;min-width:0;font-size:.85rem}
 .toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.86rem;z-index:40;max-width:calc(100% - 32px);text-align:center;box-shadow:var(--shadow)}
+/* tools: quick row, "more" hub, Names of Allah, Qibla, Hijri calendar, fasting & qada, zakat, Ramadan */
+.qtools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border-radius:18px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);font-size:.74rem;line-height:1.3;color:var(--ink);text-align:center;transition:transform .12s}
+.qt:active,.tool:active{transform:scale(.97)}
+.qt .ic,.tool .ic{width:42px;height:42px;border-radius:14px;background:var(--em-soft);color:var(--em);display:grid;place-items:center;flex:none}
+.qt svg,.tool svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7}
+.toolgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tool{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:right;padding:16px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);transition:transform .12s}
+.tool b{font-size:1rem}
+.name-card{text-align:center;border-color:var(--gold-soft);background:radial-gradient(120% 80% at 50% 0%,var(--gold-soft) 0%,transparent 60%),var(--surface)}
+.name-card .row{justify-content:space-between}
+.nm-big{font-family:var(--f-q);font-weight:700;font-size:2.7rem;line-height:1.5;color:var(--gold);margin:4px 0 0}
+.nm-m{font-weight:600;color:var(--em)}
+.nm-f{font-size:.95rem;line-height:1.95;margin:8px 0 0;text-align:right}
+.nrow{padding:12px 14px}
+.nrow>summary{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;width:100%}
+.nrow .nn{font-family:var(--f-q);font-size:1.35rem;font-weight:700;color:var(--em)}
+.nrow p{margin:10px 0 0;line-height:1.95;font-size:.94rem}
+.nrow.today{border-color:var(--gold)}
+.qwrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.qwrap svg{width:min(76vw,290px);height:auto;display:block}
+.qok{color:var(--ok);font-weight:600;text-align:center}
+.kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.hcal .wd{font-size:.66rem;color:var(--muted);padding:2px 0 4px}
+.hc{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1.15;padding:6px 0 5px;border-radius:12px;background:var(--surface-3);border:1px solid transparent}
+.hc b{font-size:.95rem;font-variant-numeric:tabular-nums}
+.hc small{font-size:.6rem;color:var(--muted)}
+.hc.white{border-color:var(--gold-soft);background:color-mix(in srgb,var(--gold-soft) 55%,var(--surface-3))}
+.hc.ev{border-color:var(--gold)}
+.hc.today{background:var(--em);border-color:var(--em);color:var(--em-ink)} .hc.today small{color:inherit;opacity:.8}
+.hc i{position:absolute;top:4px;inset-inline-start:5px;width:6px;height:6px;border-radius:50%;background:var(--em)}
+.hc.today i{background:var(--hero-gold)}
+.ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px}
+.evd{width:48px;height:48px;border-radius:14px;background:var(--gold-soft);color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;text-align:center}
+.evd b{font-size:1.1rem;font-variant-numeric:tabular-nums} .evd small{font-size:.56rem}
+.ev .when{font-size:.76rem;color:var(--em);font-weight:600;white-space:nowrap}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.qrow:last-child{border-bottom:0}
+.qbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--surface-3);font-size:1.2rem;font-weight:600;color:var(--em);display:grid;place-items:center;padding:0}
+.qbtn:disabled{opacity:.35}
+.qn{min-width:34px;text-align:center;font-weight:600;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.zk-due{font-size:2rem;font-weight:700;color:var(--gold);text-align:center;font-variant-numeric:tabular-nums}
+.ramadan{color:var(--hero-ink);border-color:transparent;background:radial-gradient(120% 90% at 85% 0%,#1B6A55 0%,transparent 55%),linear-gradient(160deg,var(--hero-1),var(--hero-2))}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 8px}
+.rgrid div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--hero-dim)}
+.rgrid span{font-size:.76rem;opacity:.8}
+.rgrid b{font-size:1.4rem;color:var(--hero-gold);font-variant-numeric:tabular-nums}
 .view-enter{animation:fade .22s ease-out}
 @keyframes fade{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -495,6 +543,123 @@ const HADITH=[
  {t:"الدين النصيحة",s:"رواه مسلم"},
 ];
 
+/* the 99 Names (the well-known list narrated by al-Tirmidhi): name | short meaning | explanation and how to live by it */
+const NAMES=[
+ "الرحمن|ذو الرحمة الواسعة|رحمته وسعت كل شيء، وتعمّ الخلق جميعًا في الدنيا، فكل نعمة تراها من آثارها. فارجُ رحمته، وكن رحيمًا بمن حولك.",
+ "الرحيم|الموصل رحمته إلى عباده المؤمنين|رحمة خاصة بالمؤمنين في الدنيا والآخرة، كما قال تعالى: ﴿وَكَانَ بِالْمُؤْمِنِينَ رَحِيمًا﴾. فأقبل عليه بالطاعة لتنال رحمته.",
+ "الملك|المالك المتصرّف في كل شيء|له الملك التام، يأمر وينهى ويعطي ويمنع، وكل ملك سواه زائل. فلا تتعلّق إلا به، ولا تخف إلا منه.",
+ "القدوس|المنزّه عن كل نقص وعيب|طاهر مقدَّس عن كل ما لا يليق بجلاله، موصوف بصفات الكمال. فنزّهه بقولك: سبحان الله.",
+ "السلام|السالم من كل نقص، ومصدر السلام|سلمت ذاته وصفاته وأفعاله من كل عيب، ومنه يُطلب الأمن والسلامة. فاسأله السلامة، وأفشِ السلام بين الناس.",
+ "المؤمن|المصدّق لرسله، والمؤمِّن لعباده|صدّق رسله بالآيات والبراهين، ويؤمّن عباده المؤمنين من الخوف والعذاب. فاطلب الأمان منه وحده.",
+ "المهيمن|الرقيب الحافظ لكل شيء|المطّلع على خفايا الأمور، القائم على خلقه بأعمالهم وأرزاقهم. فراقبه في سرّك كما تراقبه في علانيتك.",
+ "العزيز|الغالب الذي لا يُغلب|له العزة كلها، قويّ منيع لا يناله أحد بسوء. فاطلب العزة بطاعته، فمن اعتزّ بالله لا يذلّ.",
+ "الجبار|العالي القاهر، الذي يجبر الكسر|قهر خلقه بقدرته، ويجبر قلوب المنكسرين ويغني الفقير. فإذا انكسر قلبك فالجأ إليه يجبره.",
+ "المتكبر|المتعالي عن صفات الخلق|الكبرياء صفة كمال لله وحده، ولا تليق بأحد من خلقه. فتواضع لله وللناس، فمن تواضع لله رفعه.",
+ "الخالق|موجد الأشياء من العدم|قدّر الأشياء وأوجدها على غير مثال سابق. فتأمّل في خلقه لتعرف عظمته.",
+ "البارئ|الذي أوجد الخلق وميّز بعضه عن بعض|أبرز الخلق إلى الوجود سالمًا من التفاوت والخلل. فاشكره على أن خلقك في أحسن تقويم.",
+ "المصوّر|معطي كل مخلوق صورته الخاصة|صوّر خلقه على هيئات مختلفة، فلا يتشابه اثنان تمامًا. فارضَ بصورتك، فهي من صنع ربك.",
+ "الغفّار|كثير المغفرة|يغفر الذنوب مهما كثرت لمن تاب إليه، ويستر عيوب عباده. فأكثر من الاستغفار ولا تيأس.",
+ "القهّار|الغالب الذي خضع له كل شيء|قهر الخلق بسلطانه، فلا يخرج شيء عن قدرته وإرادته. فلا تخشَ أحدًا وأنت مع القهار.",
+ "الوهّاب|كثير العطاء بلا مقابل|يهب النعم بلا سبب ولا عوض، كما ندعو: ﴿رَبَّنَا هَبْ لَنَا﴾. فاسأله من فضله، وكن معطاءً.",
+ "الرزّاق|المتكفّل بأرزاق الخلق|يرزق كل حيّ، ولن تموت نفس حتى تستوفي رزقها. فاسعَ مطمئنًا، واطلب الرزق الحلال.",
+ "الفتّاح|الذي يفتح أبواب الرحمة والرزق، ويحكم بين العباد|يفتح المغلق من الأمور، ويقضي بالحق بين خلقه. فإذا ضاقت عليك الأبواب فاطرق بابه.",
+ "العليم|المحيط علمه بكل شيء|يعلم ما كان وما سيكون، الظاهر منه والخفي. فاحذر أن يراك حيث نهاك، واطمئن فهو يعلم حالك.",
+ "القابض|الذي يقبض الرزق بحكمته|يضيّق على من يشاء لحكمة يعلمها. فاصبر عند الضيق، فإن بعد القبض بسطًا.",
+ "الباسط|الذي يوسّع الرزق والرحمة|يبسط الرزق لمن يشاء، ويبسط يده بالتوبة لعباده. فاشكره عند السعة، ولا تنسَ المحتاجين.",
+ "الخافض|الذي يخفض المتكبرين والظالمين|يضع من يستحق الخفض بعدله وحكمته. فاحذر الكبر والظلم.",
+ "الرافع|الذي يرفع المؤمنين بالطاعة والعلم|﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾. فاطلب الرفعة بالعلم والعمل الصالح.",
+ "المعزّ|الذي يهب العزة لمن يشاء|يعزّ أولياءه بطاعته ونصره. فاطلب العزة منه لا من الناس.",
+ "المذلّ|الذي يذلّ من يستحق الذل بعدله|يذلّ المتكبرين والمعاندين بحكمته وعدله. فاسأله ألا يذلّك، والزم طاعته.",
+ "السميع|الذي يسمع كل صوت|يسمع السر والنجوى، ويسمع دعاءك مهما خفت صوتك. فادعه بثقة، واحفظ لسانك.",
+ "البصير|الذي يرى كل شيء|لا يخفى عليه شيء في الأرض ولا في السماء. فأحسن عملك، فإنه يراك.",
+ "الحكم|الحاكم الذي يفصل بين عباده|حكمه العدل، ولا معقّب لحكمه. فارضَ بحكمه، وتحاكم إلى شرعه.",
+ "العدل|الذي لا يظلم أحدًا|أفعاله كلها عدل وحكمة، ﴿وَلَا يَظْلِمُ رَبُّكَ أَحَدًا﴾. فكن عادلًا في قولك وحكمك.",
+ "اللطيف|العالم بدقائق الأمور، الرفيق بعباده|يوصل الخير إلى عباده من حيث لا يشعرون. فثق بلطفه في كل قدر يمرّ بك.",
+ "الخبير|العالم ببواطن الأمور|لا تخفى عليه خفايا النفوس وحقائق الأشياء. فأصلح نيّتك، فهو خبير بها.",
+ "الحليم|الذي لا يعجل بالعقوبة|يرى المعصية فيمهل صاحبها ليتوب. فلا تغترّ بحلمه، وتعلّم منه الحلم على الناس.",
+ "العظيم|ذو العظمة في ذاته وصفاته|كل عظيم صغير أمام عظمته. فعظّمه في قلبك، وقل في ركوعك: سبحان ربي العظيم.",
+ "الغفور|الذي يستر الذنوب ويتجاوز عنها|مغفرته واسعة لا تتعاظمها الذنوب. فتب إليه، واغفر للناس يغفر الله لك.",
+ "الشكور|الذي يجزي على القليل بالكثير|يقبل العمل اليسير ويضاعف ثوابه. فلا تحقرنّ من المعروف شيئًا، واشكر من أحسن إليك.",
+ "العليّ|العالي فوق خلقه|له علوّ الذات والقدر والقهر. فاخضع له، وقل في سجودك: سبحان ربي الأعلى.",
+ "الكبير|الذي هو أكبر من كل شيء|له الكبرياء والعظمة، ولذلك نفتتح الصلاة بقول: الله أكبر. فاجعل أمره أكبر من كل ما يشغلك.",
+ "الحفيظ|الحافظ لكل شيء|يحفظ السماوات والأرض، ويحفظ أعمال العباد ويحفظ أولياءه. فاحفظ الله يحفظك.",
+ "المقيت|المتكفّل بالأقوات، المقتدر|خلق الأقوات وأوصلها إلى الخلق، وهو القادر على كل شيء. فاطلب قوتك منه.",
+ "الحسيب|الكافي، والمحاسب لعباده|يكفي من توكّل عليه، ويحاسب الخلق على أعمالهم. فقل: حسبي الله، وحاسب نفسك قبل أن تُحاسب.",
+ "الجليل|العظيم الجلال والقدر|له صفات الجلال والكمال. فاستحضر جلاله في صلاتك ودعائك.",
+ "الكريم|كثير الخير والعطاء|يعطي بلا سؤال، ويعفو عن الزلل. فأكرم الناس، وأحسن الظن بكرمه.",
+ "الرقيب|المطّلع الذي لا يغيب عنه شيء|يراقب أعمال العباد وأحوالهم. فاستحضر رقابته، تستحِ أن تعصيه.",
+ "المجيب|الذي يجيب دعاء من دعاه|﴿أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ﴾. فأكثر من الدعاء، واستجب لأمره.",
+ "الواسع|الواسع في علمه ورحمته وعطائه|وسع كل شيء رحمة وعلمًا. فلا تضيّق رجاءك فيه.",
+ "الحكيم|الذي يضع الأشياء في مواضعها|أفعاله وأحكامه كلها حكمة وإن خفيت علينا. فسلّم لأمره ولو لم تعرف الحكمة.",
+ "الودود|المحبّ لعباده الصالحين، والمحبوب|يحب أولياءه ويحبّبهم إلى خلقه. فتقرّب إليه بما يحب.",
+ "المجيد|الواسع الكرم، العظيم الشرف|له المجد والكمال، كما نقول في الصلاة: إنك حميد مجيد. فمجّده بالثناء عليه.",
+ "الباعث|الذي يبعث الخلق بعد الموت|يحيي الموتى يوم القيامة للحساب والجزاء. فاستعدّ ليوم البعث بالعمل الصالح.",
+ "الشهيد|الحاضر الذي لا يغيب عنه شيء|شاهد على كل شيء، ويشهد على أعمال عباده. فاعمل وأنت تعلم أنه شهيد عليك.",
+ "الحق|الثابت الذي لا شك فيه|وجوده حق، وقوله حق، ووعده حق. فالزم الحق ولو كان صعبًا.",
+ "الوكيل|الكفيل بأمور عباده|يتولّى أمور من توكّل عليه فيكفيه. فخذ بالأسباب، ثم توكّل عليه.",
+ "القويّ|الكامل في قوته|لا يعجزه شيء ولا يغلبه أحد. فاستمدّ قوتك منه، وقل: لا حول ولا قوة إلا بالله.",
+ "المتين|الشديد القوة|قوته لا تضعف ولا تنقطع. فاعتصم به، ولا تعتمد على ضعيف مثلك.",
+ "الوليّ|الناصر المتولّي أمور المؤمنين|يتولّى عباده الصالحين بالنصر والتوفيق. فكن من أوليائه بالإيمان والتقوى.",
+ "الحميد|المحمود على كل حال|محمود في ذاته وصفاته وأفعاله. فاحمده في السرّاء والضرّاء.",
+ "المحصي|الذي أحصى كل شيء عددًا|لا يفوته شيء من الأعمال والأشياء مهما صغر. فلا تستصغر حسنة ولا سيئة.",
+ "المبدئ|الذي بدأ الخلق|أنشأ الخلق أول مرة من غير مثال. فتفكّر في بداية خلقك.",
+ "المعيد|الذي يعيد الخلق بعد فنائه|كما بدأ الخلق يعيده يوم القيامة. فأيقن بالبعث، واعمل له.",
+ "المحيي|خالق الحياة|يحيي الأرض بالمطر، والقلوب بالإيمان، والموتى يوم القيامة. فاطلب حياة قلبك بذكره.",
+ "المميت|الذي كتب الموت على خلقه|يميت الأحياء بأجل لا يتقدّم ولا يتأخّر. فتذكّر الموت ليصلح عملك.",
+ "الحيّ|الدائم الحياة|حياته كاملة لا يسبقها عدم ولا يلحقها فناء. فتوكّل على الحي الذي لا يموت.",
+ "القيّوم|القائم بنفسه، المقيم لغيره|لا يحتاج إلى أحد، وكل شيء قائم به. فادعه: يا حيّ يا قيّوم برحمتك أستغيث.",
+ "الواجد|الغني الذي لا يعوزه شيء|يجد كل ما يريد، فلا يفوته شيء. فاطلب حاجتك ممن لا يعجز.",
+ "الماجد|الكامل في المجد والكرم|واسع الكرم عظيم الشأن. فأثنِ عليه بما هو أهله.",
+ "الواحد|المنفرد في ذاته وصفاته|لا شريك له ولا مثيل. فأخلص عبادتك له وحده.",
+ "الأحد|المتفرّد الذي لا نظير له|﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾، لا يشبهه شيء من خلقه. فاجعل قلبك له وحده.",
+ "الصمد|السيد الذي تُقصد إليه الحوائج|الكامل الذي يحتاج إليه كل شيء، ولا يحتاج هو إلى شيء. فاقصده في كل حاجاتك.",
+ "القادر|الذي يقدر على كل شيء|لا يعجزه شيء في الأرض ولا في السماء. فلا تستكثر على الله شيئًا تسأله إياه.",
+ "المقتدر|التام القدرة|قدرته نافذة في كل شيء بلا عجز. فثق بأن ما عسر عليك يسير عليه.",
+ "المقدّم|الذي يقدّم ما يشاء بحكمته|يقدّم الأشياء ويضعها في مواضعها. فاسأله أن يقدّمك إلى كل خير.",
+ "المؤخّر|الذي يؤخّر ما يشاء بحكمته|يؤخّر ما يشاء لحكمة يعلمها، فلا يتقدّم ما أخّره. فإذا تأخّر عنك شيء فاعلم أن فيه حكمة.",
+ "الأول|الذي ليس قبله شيء|كان قبل كل شيء. فاجعله أول همّك في يومك.",
+ "الآخر|الذي ليس بعده شيء|يبقى بعد فناء كل شيء. فاعمل لما يبقى، لا لما يفنى.",
+ "الظاهر|الذي ليس فوقه شيء|العالي فوق كل شيء، الظاهرة آياته في خلقه. فتأمّل آياته من حولك.",
+ "الباطن|الذي ليس دونه شيء|القريب العالم بالخفايا والبواطن. فأصلح باطنك كما تصلح ظاهرك.",
+ "الوالي|المالك المتولّي أمور الخلق|يدبّر شؤون خلقه ويتصرّف فيها. فاطمئن إلى تدبيره.",
+ "المتعالي|المنزّه عن صفات الخلق|تعالى بذاته وقدره عن كل نقص ومشابهة. فعظّمه، ولا تقِس عليه خلقه.",
+ "البرّ|كثير الإحسان واسع الخير|يحسن إلى عباده ويلطف بهم. فكن بارًّا بوالديك وبالناس.",
+ "التوّاب|الذي يقبل التوبة مرة بعد مرة|يوفّق عباده للتوبة ثم يقبلها منهم. فبادر بالتوبة كلما أخطأت.",
+ "المنتقم|الذي يعاقب المجرمين بعدله|﴿إِنَّا مِنَ الْمُجْرِمِينَ مُنتَقِمُونَ﴾، ولا يعاقب إلا من استحق بعد الإمهال. فاحذر الإصرار على الظلم.",
+ "العفوّ|الذي يمحو الذنوب ويتجاوز عنها|يمحو أثر الذنب بالكلية. فادعه: اللهم إنك عفوّ تحب العفو فاعفُ عني، واعفُ أنت عن الناس.",
+ "الرؤوف|شديد الرحمة|الرأفة أرقّ الرحمة، ﴿إِنَّ اللَّهَ بِالنَّاسِ لَرَءُوفٌ رَّحِيمٌ﴾. فارحم الضعيف وارفق به.",
+ "مالك الملك|المتصرّف في ملكه كيف يشاء|﴿تُؤْتِي الْمُلْكَ مَن تَشَاءُ وَتَنزِعُ الْمُلْكَ مِمَّن تَشَاءُ﴾. فلا تغترّ بما في يدك، فهو ملكه.",
+ "ذو الجلال والإكرام|صاحب العظمة والكرم|له الجلال الذي يُعظَّم به، والإكرام لأوليائه. فأكثر من قول: يا ذا الجلال والإكرام.",
+ "المقسط|العادل في حكمه|ينصف المظلوم من الظالم. فكن منصفًا مع الناس.",
+ "الجامع|الذي يجمع الخلق ليوم القيامة|يجمع ما تفرّق، ويجمع الناس ليوم لا ريب فيه. فاسأله أن يجمع شملك على الخير.",
+ "الغنيّ|الذي لا يحتاج إلى أحد|غنيّ عن خلقه، وهم فقراء إليه. فاستغنِ به عن الناس.",
+ "المغني|الذي يغني من يشاء|يعطي عباده ما يكفيهم ويغنيهم. فاسأله الغنى، وارضَ بما قسم لك.",
+ "المانع|الذي يمنع لحكمة|يمنع ما يشاء عمّن يشاء رحمةً وحكمة، ولا مانع لما أعطى. فإذا مُنعت شيئًا فلعل فيه خيرًا لك.",
+ "الضارّ|الذي يقدّر الضرّ لحكمة|لا يقع ضرّ إلا بإذنه، ويُذكر هذا الاسم مقرونًا بالنافع. فلا تطلب كشف الضرّ إلا منه.",
+ "النافع|الذي يقدّر النفع لمن يشاء|كل نفع يصل إليك فهو منه وحده. فاطلب النفع منه، وانفع الناس.",
+ "النور|منوّر السماوات والأرض|﴿اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ﴾، يهدي القلوب بنوره. فاسأله نورًا في قلبك وطريقك.",
+ "الهادي|الذي يهدي عباده إلى الحق|يدلّ الخلق على ما ينفعهم ويوفّقهم إليه. فقل في كل صلاة: ﴿اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ﴾.",
+ "البديع|الذي أبدع الخلق على غير مثال|﴿بَدِيعُ السَّمَاوَاتِ وَالْأَرْضِ﴾. فتأمّل إبداعه في كل ما حولك.",
+ "الباقي|الدائم الذي لا يفنى|يبقى بعد فناء الخلق. فتعلّق بالباقي لا بالفاني.",
+ "الوارث|الذي يرث الأرض ومن عليها|يبقى بعد هلاك الخلق، فيرجع إليه كل شيء. فأنفق مما رزقك قبل أن يرثه غيرك.",
+ "الرشيد|الذي يرشد خلقه إلى مصالحهم|يدبّر الأمور بحكمة إلى غاياتها. فاسأله الرشد في قراراتك.",
+ "الصبور|الذي لا يعجل بالعقوبة|يمهل العصاة ولا يعاجلهم. فتعلّم الصبر، فإن الله مع الصابرين.",
+].map((l,i)=>{const [n,m,f]=l.split("|");return{i:i+1,n,m,f}});
+
+const HMONTHS=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+/* [hijri month, day, name, note] */
+const EVENTS=[
+ [1,1,"رأس السنة الهجرية","بداية عام هجري جديد، فجدّد فيه نيّتك وأهدافك."],
+ [1,10,"يوم عاشوراء","يُسنّ صيامه مع يوم قبله (تاسوعاء)، وصيامه يكفّر السنة الماضية. رواه مسلم."],
+ [9,1,"بداية شهر رمضان","شهر الصيام والقرآن، أقبل عليه بالتوبة والعزم."],
+ [9,21,"العشر الأواخر من رمضان","تُتحرّى فيها ليلة القدر، وأرجاها ليالي الوتر."],
+ [10,1,"عيد الفطر","يُسنّ فيه التكبير وصلاة العيد، ويحرم صيامه."],
+ [10,2,"صيام الست من شوال","«من صام رمضان ثم أتبعه ستًّا من شوال كان كصيام الدهر». رواه مسلم."],
+ [12,1,"العشر الأوائل من ذي الحجة","أفضل أيام الدنيا، يُستحب فيها الإكثار من الذكر والتكبير والعمل الصالح."],
+ [12,9,"يوم عرفة","صيامه لغير الحاج يكفّر السنة الماضية والباقية. رواه مسلم."],
+ [12,10,"عيد الأضحى","يوم النحر، تُصلّى فيه صلاة العيد وتُذبح الأضاحي، ويحرم صيامه."],
+];
+
 /* =================== helpers =================== */
 const $=s=>document.querySelector(s);
 const AR=n=>new Intl.NumberFormat("ar-EG").format(n);
@@ -517,6 +682,13 @@ const ICON={
   close:'<path d="M6 6l12 12M18 6L6 18"/>',
   install:'<path d="M12 3v12M7 10l5 5 5-5M5 20h14"/>',
   chat:'<path d="M4 19.5l1.3-3.9A8 8 0 1 1 8.6 19z"/><path d="M9.2 9.6c.3 1.9 2.4 4 4.4 4.5l1.1-1.1 1.8.8-.4 1.6c-3.6.4-7.6-3.5-7.3-7.2l1.6-.4.8 1.8z"/>',
+  more:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
+  qibla:'<circle cx="12" cy="12" r="9"/><path d="M12 5.5l2.4 6.5L12 18.5 9.6 12z"/><circle cx="12" cy="12" r="1"/>',
+  names:'<path d="M12 2.5l2.6 3.2 4.1-.4-.4 4.1 3.2 2.6-3.2 2.6.4 4.1-4.1-.4L12 21.5l-2.6-3.2-4.1.4.4-4.1L2.5 12l3.2-2.6-.4-4.1 4.1.4z"/><circle cx="12" cy="12" r="3.2"/>',
+  events:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M14.6 13.2a2.7 2.7 0 1 0 0 4.6 3.3 3.3 0 1 1 0-4.6z"/>',
+  fasting:'<path d="M18.5 13.5A7 7 0 1 1 10.5 5a5.5 5.5 0 0 0 8 8.5z"/><path d="M4 21h16"/>',
+  zakat:'<ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>',
+  guide:'<path d="M5 4.5h9.5a4 4 0 0 1 4 4V20H9a4 4 0 0 1-4-4z"/><path d="M9 9h6M9 13h6"/>',
 };
 const ico=(k,cls="")=>`<svg viewBox="0 0 24 24" class="${cls}" aria-hidden="true">${ICON[k]}</svg>`;
 function starPts(R,ratio,cx,cy){const p=[];for(let k=0;k<16;k++){const a=(k*22.5-90)*Math.PI/180,r=k%2?R*ratio:R;p.push((cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1))}return p.join(" ")}
@@ -689,6 +861,7 @@ function renderTop(){
   $("#top").innerHTML=`<div class="top-in">
     <button class="brandbtn" data-tab="today" aria-label="الرئيسية">${logoSVG()}<span class="brand">وِردي</span></button>
     <div class="top-act">
+      <button class="icon-btn" data-tab="more" aria-label="المزيد: القبلة، الأسماء الحسنى، التقويم، الزكاة">${ico("more")}</button>
       <button class="avatar" data-act="profile" aria-label="الملف الشخصي والإعدادات">${av}</button>
     </div></div>`;
 }
@@ -714,7 +887,7 @@ function viewToday(){
   const k=new Date().getHours()<15?"am":"pm",ad=adhkarProgress(k),tg=S.settings.target,items=S.wird.items;
   const tdbDone=d.tdb.filter(id=>items.some(i=>i.id===id)).length,st=prayerStreak(),bd=badges(),earned=bd.filter(b=>b.ok).length;
   const isFri=new Date().getDay()===5;
-  const sunan=[...SUNAN,...(isFri?[["kahf","سورة الكهف"]]:[])].map(([id,nm])=>`<button class="chip ${id==="kahf"?"gold":""}" aria-pressed="${!!d.sunan[id]}" data-act="sunnah" data-id="${id}">${nm}</button>`).join("");
+  const sunan=[...SUNAN,...(isFri?[["kahf","سورة الكهف"]]:[]),["fast","صائم اليوم"]].map(([id,nm])=>`<button class="chip ${id==="kahf"||id==="fast"?"gold":""}" aria-pressed="${!!d.sunan[id]}" data-act="sunnah" data-id="${id}">${nm}</button>`).join("");
   const w=items.length?items[dayIdx()%items.length]:null,lib=LIBRARY[dayIdx()%LIBRARY.length];
   const a=w?{name:SURAHS[w.s-1],ref:w.a,t:w.t,f:w.f}:{name:SURAHS[lib.s-1],ref:lib.a,t:lib.t,f:lib.f};
   const h=HADITH[(dayIdx()+ui.hadithOff)%HADITH.length];
@@ -724,6 +897,7 @@ function viewToday(){
   return`
   ${installBanner()}
   ${notifBanner()}
+  ${ramadanCard()}
   <section class="hero">
     <div class="hero-row">
       <div><div class="eyebrow">${pf.name?"أهلًا "+esc(pf.name)+" · ":""}الصلاة القادمة</div>
@@ -735,6 +909,7 @@ function viewToday(){
     <div class="hero-foot"><span>اضغط مرة للتسجيل، ومرتين للجماعة</span><span class="legend"><span><i style="background:var(--hero-em)"></i>أدّيتها</span><span><i style="background:var(--hero-gold)"></i>جماعة</span></span></div>
   </section>
   <div class="chips">${sunan}</div>
+  ${fastBanner()}
   <div class="sec-h"><h2>حصاد اليوم</h2></div>
   <div class="tiles">
     ${tile("adhkar",k,k==="am"?"أذكار الصباح":"أذكار المساء",`${AR(ad.done)} من ${AR(ad.total)}`,ad.done/ad.total,AR(Math.round(ad.done/ad.total*100))+"٪")}
@@ -742,12 +917,14 @@ function viewToday(){
     ${tile("tasbeeh","","التسبيح",`${AR(tsbTotal(d))} تسبيحة`,tsbTotal(d)/100,"")}
     ${tile("tadabbur","","آيات التدبّر",items.length?`${AR(tdbDone)} من ${AR(items.length)}`:"أضف آياتك",items.length?tdbDone/items.length:0,"")}
   </div>
+  ${quickTools()}
   <button class="wa-card" data-act="waOpen"><span class="wa-ic">${ico("chat")}</span><div><b>أرسل إنجازي عبر واتساب</b><span class="hint">رسالة منظمة بإنجازك تصل إلى معلمك</span></div></button>
   <section class="card">
     <div class="streak"><div class="flame">${AR(st)}</div><div><b>${st?`${AR(st)} ${st===1?"يوم":"أيام"} متتالية بالصلوات الخمس`:"ابدأ سلسلتك اليوم"}</b><div class="hint">${st?"حافظ عليها، أحبّ الأعمال إلى الله أدومها.":"أتمّ الصلوات الخمس لتبدأ سلسلة أيامك."}</div></div></div>
     <div class="badges">${bd.map(b=>`<div class="bdg ${b.ok?"ok":""}" title="${b.d}">${medal(b.ok)}<span>${b.n}</span></div>`).join("")}</div>
     <div class="hint" style="margin-top:8px;text-align:center">${AR(earned)} من ${AR(bd.length)} أوسمة</div>
   </section>
+  ${nameCard()}
   <section class="card ayah">
     <div class="eb">${w?"آية اليوم من وردك":"آية اليوم"}</div>
     <p class="qtext">﴿${esc(a.t)}﴾</p>
@@ -1022,6 +1199,8 @@ function viewGuide(){
    ["القرآن: المصحف الكامل",["من «المصحف» تجد السور الـ١١٤ مع عدد آياتها وهل هي مكية أو مدنية، وبحثًا بالاسم أو الرقم، وانتقالًا إلى أي صفحة.","«اقرأ وردك من المصحف» يفتح صفحتك الحالية، وبعد قراءتها اضغط «أكملت هذه الصفحة» فتُسجَّل في وردك وتنتقل إلى التالية.","اضغط على أي آية لترى تفسيرها، ثم: استمع من هنا، أضف للتدبّر، وصلت إلى هنا (يحفظ موضعك ويسجّل الصفحات)، أو نسخ.","زر ⚙ لاختيار التفسير (الميسر، الجلالين، البغوي، الوسيط، القرطبي)، والقارئ من سبعة قرّاء، وإظهار التفسير تحت كل آية، والترجمة الإنجليزية.","زرّا ص- و ص+ لتكبير الخط وتصغيره.","النص برسم المصحف العثماني من مجمّع الملك فهد، ويحتاج المصحف إلى إنترنت عند أول فتح لكل سورة، ثم يُحفظ ليعمل بلا إنترنت."]],
    ["التسبيح",["اختر الذكر من الشريط، أو أضف «ذكرًا خاصًا بي» تكتبه بنفسك.","اضغط الدائرة الكبيرة للعدّ، أو زر المسافة في الحاسوب. يهتزّ الهاتف عند اكتمال العدد.","الأهداف: ٣٣ أو ١٠٠ أو ١٠٠٠ أو بلا حد، و«تصفير» يعيد العدّاد.","«دبر الصلاة»: سبحان الله ٣٣، ثم الحمد لله ٣٣، ثم الله أكبر ٣٤ تلقائيًا.","«مجموع اليوم» يحسب تسبيحاتك لكل ذكر."]],
    ["التدبّر",["أضف آية بنفسك: السورة، رقم الآية، النص، التفسير، مصدره، وفائدتك منها.","أو أضفها من المصحف مباشرة بزر «أضف للتدبّر»، فتُحفظ مع تفسيرها الصحيح.","«آيات مقترحة» مع معانيها، ومزيد منها يُحمَّل من المصحف.","علّم «قرأتها وتدبّرتها اليوم» لكل آية، وتظهر إحداها كل يوم في الرئيسية."]],
+   ["أسماء الله الحسنى",["في الرئيسية بطاقة «اسم اليوم»: اسم من أسماء الله الحسنى كل يوم، مع معناه وتفسيره وأثره في حياتك.","«كل الأسماء» يفتح الأسماء التسعة والتسعين، مع بحث بالاسم أو بالمعنى، واضغط أي اسم لترى تفسيره."]],
+   ["المزيد: القبلة والتقويم والصيام والزكاة",["زر المربعات أعلى الشاشة، أو «المزيد» في الرئيسية، يفتح كل الأدوات.","القبلة: الزاوية والاتجاه والمسافة إلى مكة من مدينتك. «شغّل البوصلة» يحرّك القرص مع الهاتف، ويهتزّ الهاتف حين تتجه إلى القبلة. ويمكنك استخدام موقعك الحالي بدل المدينة.","التقويم الهجري: الشهر الهجري كاملًا مع التاريخ الميلادي، والأيام البيض، والمناسبات القادمة كرمضان والعيدين وعرفة وعاشوراء مع موعدها، ومواعيد صيام السنن.","الصيام والقضاء: سجّل صيامك اليوم، واعرف عدد أيام صيامك في آخر ٣٠ يومًا، واستخدم عدّاد الصلوات الفائتة وأيام رمضان التي عليك قضاؤها.","حاسبة الزكاة: أدخل نقودك وذهبك وفضتك وسعر الغرام، فيحسب التطبيق النصاب ومقدار الزكاة.","في الأيام التي يُسنّ صيامها (الاثنين والخميس والأيام البيض وعرفة وعاشوراء) تظهر رسالة تذكّرك بها في الرئيسية، وفي رمضان تظهر بطاقة الإمساك والإفطار مع الوقت المتبقي.","من الملف الشخصي اختر مظهر التطبيق: فاتح أو داكن أو تلقائي حسب الهاتف."]],
    ["إرسال الإنجاز عبر واتساب",["زر واتساب الأخضر في الرئيسية وفي الملف الشخصي يجهّز رسالة منظمة بإنجاز اليوم أو أمس أو الأسبوع.","يفتح محادثة المعلم مباشرة والرسالة مكتوبة، فيكفي أن تضغط «إرسال» داخل واتساب.","الرسالة فيها الاسم والصف والأرقام فقط، ولا يُرسل شيء إلا حين تضغط أنت إرسال."]],
    ["تنبيهات الصلاة",["من الملف الشخصي ← «تنبيهات الصلاة» ← «فعّل تنبيهات الصلاة»، ثم اسمح بالتنبيهات حين يسألك الهاتف.","عند كل صلاة يصلك تنبيه باسمها وكلام لطيف يشجّعك عليها، ولا يصلك إن سجّلت تلك الصلاة قبل وقتها.","تصل تنبيهات التطبيق وهو مفتوح أو مستخدم منذ قليل، وإن فتحته خلال ٢٠ دقيقة من الأذان يذكّرك بالصلاة الحاضرة.","لتنبيه مضمون حتى والتطبيق مغلق: «أضف تنبيهات الصلاة إلى التقويم» ينزّل ملفًا فيه مواقيت ٣٠ يومًا لمدينتك، افتحه واختر «إضافة» فيصلك تنبيه التقويم عند كل صلاة. أعد تنزيله كل شهر أو عند تغيير المدينة.","على آيفون: ثبّت التطبيق على الشاشة الرئيسية أولًا، فالتنبيهات لا تعمل من Safari مباشرة."]],
    ["التثبيت على الهاتف",["آيفون: افتح رابط الموقع في Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية».","أندرويد: افتح الرابط في Chrome ← القائمة ⋮ ← «تثبيت التطبيق».","بعدها يعمل وِردي كتطبيق بأيقونته الخاصة، ويفتح حتى بلا إنترنت."]],
@@ -1030,7 +1209,211 @@ function viewGuide(){
   return`<div class="rhead"><button class="icon-btn" data-tab="today" aria-label="رجوع">→</button><div style="flex:1"><b class="rtitle">دليل وِردي</b><div class="hint">كل ما في التطبيق، خطوة بخطوة</div></div></div>
   ${G.map(([h,items],i)=>`<details class="card guide" ${i===0?"open":""}><summary><b>${h}</b></summary><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("")}`;
 }
-const VIEWS={today:viewToday,adhkar:viewAdhkar,quran:viewQuran,tasbeeh:viewTasbeeh,tadabbur:viewTadabbur,guide:viewGuide};
+/* =================== extra tools =================== */
+const todayName=()=>NAMES[dayIdx()%NAMES.length];
+function backHead(title,sub){return`<div class="rhead"><button class="icon-btn" data-tab="more" aria-label="رجوع">→</button><div style="flex:1;min-width:0"><b class="rtitle">${title}</b>${sub?`<div class="hint">${sub}</div>`:""}</div></div>`}
+function nameCard(){const n=todayName();return`<section class="card name-card">
+  <div class="row"><span class="pill gold">اسم اليوم من أسماء الله الحسنى</span><button class="linkbtn" data-tab="names">كل الأسماء</button></div>
+  <div class="nm-big">${n.n}</div><div class="nm-m">${n.m}</div><p class="nm-f">${n.f}</p></section>`}
+function quickTools(){return`<div class="qtools">${[["qibla","القبلة"],["names","الأسماء الحسنى"],["events","التقويم الهجري"],["more","المزيد"]].map(([id,nm])=>`<button class="qt" data-tab="${id}"><span class="ic">${ico(id)}</span>${nm}</button>`).join("")}</div>`}
+
+const TOOLS=[["names","الأسماء الحسنى","اسم كل يوم مع معناه وتفسيره"],["qibla","القبلة","البوصلة واتجاه الكعبة"],["events","التقويم الهجري","الشهر الهجري والمناسبات"],["fasting","الصيام والقضاء","صيامك وما عليك من قضاء"],["zakat","حاسبة الزكاة","زكاة المال والذهب والفضة"],["guide","دليل وِردي","كل خاصية خطوة بخطوة"]];
+function viewMore(){
+  return`<div class="rhead"><button class="icon-btn" data-tab="today" aria-label="رجوع">→</button><div style="flex:1"><b class="rtitle">المزيد</b><div class="hint">أدوات تعينك على عباداتك</div></div></div>
+  <div class="toolgrid">${TOOLS.map(([id,nm,d])=>`<button class="tool" data-tab="${id}"><span class="ic">${ico(id)}</span><b>${nm}</b><span class="hint">${d}</span></button>`).join("")}</div>`;
+}
+
+/* ---- the 99 Names ---- */
+const normAr=s=>String(s).replace(/[ً-ْٰ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+function viewNames(){
+  const q=(ui.nmQ||"").trim(),t=todayName(),nq=normAr(q);
+  const list=NAMES.filter(n=>!q||normAr(n.n).includes(nq)||normAr(n.m).includes(nq)||String(n.i)===q);
+  return backHead("أسماء الله الحسنى","«إن لله تسعة وتسعين اسمًا، من أحصاها دخل الجنة» متفق عليه")+`
+  <label class="field"><input id="nmSearch" type="search" placeholder="ابحث باسم أو بمعنى" value="${esc(ui.nmQ||"")}"></label>
+  <div class="stack" style="gap:8px">${list.map(n=>`<details class="card nrow ${n===t?"today":""}" ${n===t&&!q?"open":""}><summary><span class="snum">${AR(n.i)}</span><span><span class="nn">${n.n}</span>${n===t?` <span class="pill gold">اسم اليوم</span>`:""}<br><span class="hint">${n.m}</span></span></summary><p>${n.f}</p></details>`).join("")||`<div class="empty">لا يوجد اسم بهذا البحث.</div>`}</div>
+  <p class="hint" style="text-align:center;margin:0">هذا هو السرد المشهور للأسماء الحسنى من رواية الترمذي، وفي تعيين بعضها خلاف بين العلماء. والمعاني مختصرة من كتب شرح الأسماء الحسنى.</p>`;
+}
+
+/* ---- Qibla ---- */
+const KAABA={lat:21.4225,lng:39.8262};
+function qiblaDeg(lat,lng){const p1=rad(lat),p2=rad(KAABA.lat),dl=rad(KAABA.lng-lng);return fixA(deg(Math.atan2(Math.sin(dl),Math.cos(p1)*Math.tan(p2)-Math.sin(p1)*Math.cos(dl))))}
+function qiblaKm(lat,lng){const p1=rad(lat),p2=rad(KAABA.lat),dp=p2-p1,dl=rad(KAABA.lng-lng),a=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return 2*6371*Math.asin(Math.sqrt(a))}
+const DIRS=["الشمال","الشمال الشرقي","الشرق","الجنوب الشرقي","الجنوب","الجنوب الغربي","الغرب","الشمال الغربي"];
+const dirName=a=>DIRS[Math.round(fixA(a)/45)%8];
+const qpos=()=>ui.qpos||{lat:city().lat,lng:city().lng,n:city().n};
+function viewQibla(){
+  const p=qpos(),q=qiblaDeg(p.lat,p.lng),km=qiblaKm(p.lat,p.lng),pt=(r,a)=>[(120+r*Math.sin(rad(a))).toFixed(1),(120-r*Math.cos(rad(a))).toFixed(1)];
+  let ticks="";for(let a=0;a<360;a+=15){const L=a%90===0?14:a%45===0?10:6,[x1,y1]=pt(104,a),[x2,y2]=pt(104-L,a);ticks+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--muted)" stroke-width="${a%90?1:2}"/>`}
+  const lbl=[["ش",0],["ق",90],["ج",180],["غ",270]].map(([t,a])=>{const [x,y]=pt(80,a);return`<text x="${x}" y="${(+y+5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="700" fill="${a?"var(--muted)":"var(--rose)"}" font-family="Readex Pro,sans-serif">${t}</text>`}).join("");
+  const [kx,ky]=pt(90,q);
+  const hint=ui.compass?"أمسك الهاتف مستويًا، ثم استدر حتى تصل الكعبة إلى السهم في الأعلى":"الشمال (ش) في الأعلى، والكعبة على الدائرة في اتجاه القبلة";
+  return backHead("اتجاه القبلة",ui.qpos?"من موقعك الحالي":`من ${p.n} · غيّر المدينة من الملف الشخصي`)+`
+  <section class="card qwrap">
+    <svg viewBox="0 0 240 240" role="img" aria-label="بوصلة القبلة: ${AR(Math.round(q))} درجة من الشمال">
+      <circle cx="120" cy="120" r="112" fill="var(--surface-3)" stroke="var(--line)" stroke-width="2"/>
+      <g id="qdial">${ticks}${lbl}
+        <line x1="120" y1="120" x2="${kx}" y2="${ky}" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
+        <g transform="translate(${kx} ${ky})"><rect x="-11" y="-11" width="22" height="22" rx="3" fill="#1F1F1F" stroke="var(--gold)" stroke-width="2"/><rect x="-11" y="-5" width="22" height="3.5" fill="var(--gold)"/></g>
+      </g>
+      <circle cx="120" cy="120" r="6" fill="var(--em)"/>
+      <path d="M120 3l8 14h-16z" fill="var(--em)"/>
+    </svg>
+    <div id="qhint" class="hint" style="text-align:center">${hint}</div>
+  </section>
+  <div class="kpis k3"><div class="kpi"><b>${AR(Math.round(q))}°</b><span>من الشمال</span></div><div class="kpi"><b style="font-size:.95rem;line-height:1.9">${dirName(q)}</b><span>الاتجاه التقريبي</span></div><div class="kpi"><b>${AR(Math.round(km))}</b><span>كم إلى مكة</span></div></div>
+  ${IN_CLAUDE?"":`<button class="btn pri block" data-act="compass" ${ui.compass?"disabled":""}>${ui.compass?"البوصلة تعمل ✓":"شغّل البوصلة"}</button>
+  <button class="btn block" data-act="myLoc">${ui.qpos?"حدّث موقعي الحالي":"استخدم موقعي الحالي بدل المدينة"}</button>`}
+  <p class="hint" style="text-align:center;margin:0">البوصلة تعمل على الهاتف. أبعده عن المعادن والمغناطيس، وإن كانت القراءة غير دقيقة فحرّكه في الهواء على شكل الرقم ٨ لمعايرتها.</p>`;
+}
+let compassEv=false,qAligned=false;
+function onOrient(e){
+  let h=null;
+  if(typeof e.webkitCompassHeading==="number")h=e.webkitCompassHeading;
+  else if(e.alpha!=null&&(e.absolute||e.type==="deviceorientationabsolute"))h=360-e.alpha;
+  if(h==null)return;
+  const so=(screen.orientation&&screen.orientation.angle)||0;
+  ui.heading=fixA(h+so);paintQibla();
+}
+function paintQibla(){
+  const g=$("#qdial");if(!g||ui.heading==null)return;
+  g.setAttribute("transform",`rotate(${(-ui.heading).toFixed(1)} 120 120)`);
+  const p=qpos();let diff=fixA(qiblaDeg(p.lat,p.lng)-ui.heading);if(diff>180)diff-=360;
+  const ok=Math.abs(diff)<5,h=$("#qhint");
+  if(h){h.className=ok?"qok":"hint";h.style.textAlign="center";h.textContent=ok?"أنت الآن باتجاه القبلة ✓":`استدر ${diff>0?"يمينًا":"يسارًا"} ${AR(Math.round(Math.abs(diff)))}°`}
+  if(ok&&!qAligned){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
+  qAligned=ok;
+}
+async function startCompass(){
+  if(typeof DeviceOrientationEvent==="undefined"){toast("هذا الجهاز لا يحتوي على بوصلة. استخدم الزاوية المكتوبة.");return}
+  if(typeof DeviceOrientationEvent.requestPermission==="function"){
+    try{if(await DeviceOrientationEvent.requestPermission()!=="granted"){toast("لم يُسمح باستخدام البوصلة");return}}catch(e){toast("تعذّر تشغيل البوصلة");return}
+  }
+  stopCompass();
+  compassEv="ondeviceorientationabsolute" in window?"deviceorientationabsolute":"deviceorientation";
+  addEventListener(compassEv,onOrient);ui.compass=true;render();
+  setTimeout(()=>{if(ui.tab==="qibla"&&ui.compass&&ui.heading==null)toast("لم تصل قراءة من البوصلة. جرّبها على الهاتف، أو استخدم الزاوية المكتوبة.")},3000);
+}
+function stopCompass(){if(compassEv){removeEventListener(compassEv,onOrient);compassEv=false}ui.compass=false;ui.heading=null;qAligned=false}
+function useMyLocation(){
+  if(!navigator.geolocation){toast("تحديد الموقع غير متاح في هذا المتصفح");return}
+  toast("جارٍ تحديد موقعك…");
+  navigator.geolocation.getCurrentPosition(p=>{ui.qpos={lat:p.coords.latitude,lng:p.coords.longitude};if(ui.tab==="qibla")render();toast("حُدّد موقعك")},
+    ()=>toast("لم يُسمح بتحديد الموقع، فبقي الحساب من مدينتك"),{enableHighAccuracy:true,timeout:15000});
+}
+
+/* ---- Hijri calendar (Umm al-Qura) ---- */
+const HFMT=(()=>{try{return new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric"})}catch(e){return null}})();
+function hp(dt){if(!HFMT)return null;try{const p=HFMT.formatToParts(dt),g=t=>parseInt((p.find(x=>x.type===t)||{}).value,10);const r={d:g("day"),m:g("month"),y:g("year")};return r.d&&r.m?r:null}catch(e){return null}}
+let hcache=null;
+function hDays(){
+  const k=todayKey();if(hcache&&hcache.k===k)return hcache.a;
+  const a=[];for(let i=-31;i<=400;i++){const dt=new Date();dt.setHours(12,0,0,0);dt.setDate(dt.getDate()+i);const h=hp(dt);if(h)a.push({i,dt,h})}
+  hcache={k,a};return a;
+}
+const hToday=()=>hDays().find(x=>x.i===0)||null;
+function fastReasons(e){
+  const r=[],{m,d}=e.h,wd=e.dt.getDay();
+  if(m===9||(m===10&&d===1)||(m===12&&d>=10&&d<=13))return r; // Ramadan is obligatory; fasting on the Eids and Tashreeq days is forbidden
+  if(m===12&&d===9)r.push("يوم عرفة");if(m===1&&d===9)r.push("تاسوعاء");if(m===1&&d===10)r.push("عاشوراء");
+  if(d>=13&&d<=15)r.push("الأيام البيض");if(wd===1)r.push("الاثنين");if(wd===4)r.push("الخميس");
+  return r;
+}
+const daysAr=n=>{const r=n%100;return`${AR(n)} ${r>=3&&r<=10?"أيام":(n>100&&r<=2)?"يوم":"يومًا"}`};
+const whenTxt=i=>i===0?"اليوم":i===1?"غدًا":i===2?"بعد يومين":`بعد ${daysAr(i)}`;
+function viewEvents(){
+  const a=hDays(),t=hToday();
+  if(!t)return backHead("التقويم الهجري")+`<div class="empty">هذا المتصفح لا يدعم التقويم الهجري.</div>`;
+  const month=a.filter(x=>x.h.y===t.h.y&&x.h.m===t.h.m),lead=(month[0].dt.getDay()+1)%7;
+  const evAt=(m,d)=>EVENTS.some(e=>e[0]===m&&e[1]===d);
+  const cells=["سبت","أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة"].map(w=>`<span class="wd">${w}</span>`).join("")+"<span></span>".repeat(lead)+
+    month.map(x=>{const k=keyOf(x.dt),f=S.days[k]&&S.days[k].sunan&&S.days[k].sunan.fast;
+      return`<span class="hc ${x.i===0?"today":""} ${x.h.d>=13&&x.h.d<=15?"white":""} ${evAt(x.h.m,x.h.d)?"ev":""}" title="${esc(dateLabel(k))}">${f?"<i></i>":""}<b>${AR(x.h.d)}</b><small>${AR(x.dt.getDate())}/${AR(x.dt.getMonth()+1)}</small></span>`}).join("");
+  const up=EVENTS.map(e=>{const hit=a.find(x=>x.i>=0&&x.h.m===e[0]&&x.h.d===e[1]);return hit&&{e,hit}}).filter(Boolean).sort((p,q)=>p.hit.i-q.hit.i);
+  const fasts=a.filter(x=>x.i>=0&&x.i<21).map(x=>({x,r:fastReasons(x)})).filter(o=>o.r.length).slice(0,6);
+  const gd=dt=>new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long"}).format(dt);
+  return backHead("التقويم الهجري",`${HMONTHS[t.h.m-1]} ${AR(t.h.y)} هـ · اليوم ${AR(t.h.d)} ${HMONTHS[t.h.m-1]}`)+`
+  <section class="card"><div class="hcal">${cells}</div>
+    <div class="legend" style="margin-top:12px;font-size:.72rem;color:var(--muted);flex-wrap:wrap;justify-content:center;gap:14px"><span><i style="background:var(--em)"></i>اليوم</span><span><i style="background:var(--gold-soft);box-shadow:0 0 0 1px var(--gold)"></i>الأيام البيض</span><span><i style="background:var(--surface-3);box-shadow:0 0 0 1.5px var(--gold)"></i>مناسبة</span><span><i style="background:var(--em);width:6px;height:6px"></i>يوم صمته</span></div></section>
+  <div class="sec-h"><h2>المناسبات القادمة</h2></div>
+  <div class="stack" style="gap:8px">${up.map(({e,hit})=>`<div class="card ev"><span class="evd"><b>${AR(e[1])}</b><small>${HMONTHS[e[0]-1]}</small></span><div style="min-width:0"><b>${e[2]}</b><div class="hint">${gd(hit.dt)}</div><div class="hint" style="margin-top:2px">${e[3]}</div></div><span class="when">${whenTxt(hit.i)}</span></div>`).join("")}</div>
+  <div class="sec-h"><h2>صيام السنن القادم</h2></div>
+  ${fasts.length?`<section class="card totals">${fasts.map(({x,r})=>`<div><span>${gd(x.dt)}<br><span class="hint">${r.join("، ")}</span></span><b class="when" style="color:var(--em);font-size:.8rem">${whenTxt(x.i)}</b></div>`).join("")}</section>`:`<div class="empty">لا توجد أيام سنن قريبة.</div>`}
+  <p class="hint" style="text-align:center;margin:0">التواريخ حسب تقويم أم القرى، وقد تختلف يومًا حسب رؤية الهلال في بلدك.</p>`;
+}
+
+/* ---- fasting & qada ---- */
+const qada=()=>(S.settings.qada=Object.assign({fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0,fast:0},S.settings.qada||{}));
+function viewFasting(){
+  const d=day(),on=!!d.sunan.fast,q=qada(),t=hToday(),r=t?fastReasons(t):[],ram=t&&t.h.m===9;
+  let n30=0;for(let i=0;i<30;i++){const dd=S.days[keyAgo(i)];if(dd&&dd.sunan&&dd.sunan.fast)n30++}
+  const qp=PRAYERS.reduce((s,[id])=>s+(q[id]||0),0);
+  const row=(k,nm)=>`<div class="qrow"><span>${nm}</span><button class="qbtn" data-act="qada" data-k="${k}" data-n="-1" aria-label="أنقص ${nm}" ${q[k]?"":"disabled"}>−</button><span class="qn">${AR(q[k]||0)}</span><button class="qbtn" data-act="qada" data-k="${k}" data-n="1" aria-label="زِد ${nm}">+</button></div>`;
+  return backHead("الصيام والقضاء")+`
+  <section class="card stack" style="text-align:center">
+    <div class="hint">${ram?"شهر رمضان المبارك، تقبّل الله صيامك":r.length?"اليوم يُسنّ صيامه: "+r.join("، "):"سجّل صيامك اليوم إن كنت صائمًا"}</div>
+    <button class="btn block ${on?"gold":"pri"}" data-act="fastToggle">${on?"صائم اليوم ✓ · اضغط للإلغاء":"أنا صائم اليوم"}</button>
+    <div><b class="num" style="font-size:1.6rem;color:var(--em)">${AR(n30)}</b> <span class="hint">${n30===1?"يوم صيام":"أيام صيام"} في آخر ٣٠ يومًا</span></div>
+  </section>
+  <div class="sec-h"><h2>صلوات عليك قضاؤها</h2><span class="pill em">${AR(qp)}</span></div>
+  <section class="card">${PRAYERS.map(([id,nm])=>row(id,nm)).join("")}</section>
+  <p class="hint" style="margin:-4px 2px 0">اكتب بزر + عدد ما فاتك من كل صلاة، واضغط − كلما قضيت صلاة منها.</p>
+  <div class="sec-h"><h2>أيام صيام عليك قضاؤها</h2></div>
+  <section class="card">${row("fast","أيام من رمضان")}</section>
+  <button class="btn block" data-tab="events">مواعيد صيام السنن القادمة</button>`;
+}
+
+/* ---- zakat ---- */
+const zk=()=>(S.settings.zk=Object.assign({cur:"دينار",cash:"",gold:"",karat:"21",gp:"",silver:"",sp:"",recv:"",debt:""},S.settings.zk||{}));
+const numIn=v=>Math.max(0,parseFloat(String(v||"").replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/٫|,/g,"."))||0);
+const money=n=>new Intl.NumberFormat("ar-EG",{maximumFractionDigits:2}).format(n);
+function zkCalc(){const z=zk(),v=k=>numIn(z[k]),gp=v("gp");
+  const gold=v("gold")*(+z.karat)/24*gp,silver=v("silver")*v("sp"),total=v("cash")+gold+silver+v("recv")-v("debt"),nisab=85*gp;
+  return{gold,silver,total,nisab,hasP:gp>0,due:gp>0&&total>=nisab?total*0.025:0}}
+function zkOut(){const r=zkCalc(),c=esc(zk().cur);
+  return`<div class="totals"><div><span>قيمة الذهب الصافي</span><b class="num">${money(r.gold)} ${c}</b></div><div><span>قيمة الفضة</span><b class="num">${money(r.silver)} ${c}</b></div><div><span>مجموع ما تملك</span><b class="num">${money(r.total)} ${c}</b></div><div><span>النصاب (٨٥ غرامًا من الذهب)</span><b class="num">${r.hasP?money(r.nisab)+" "+c:"أدخل سعر الغرام"}</b></div></div>
+  <div class="hint" style="text-align:center">الزكاة الواجبة</div>
+  <div class="zk-due">${!r.hasP?"—":r.due>0?money(r.due)+" "+c:"لا زكاة عليك"}</div>
+  <p class="hint" style="text-align:center;margin:0">${!r.hasP?"أدخل سعر غرام الذهب عيار ٢٤ اليوم لمعرفة النصاب.":r.due>0?"وهي ٢٫٥٪ من مجموع مالك، إن مرّ عليه عام هجري كامل وهو فوق النصاب.":"مالك أقل من النصاب، فلا تجب فيه الزكاة."}</p>`}
+function viewZakat(){
+  const z=zk(),f=(id,k,lbl)=>`<label class="field">${lbl}<input id="${id}" data-zk="${k}" inputmode="decimal" value="${esc(z[k])}" placeholder="٠"></label>`;
+  return backHead("حاسبة الزكاة","زكاة المال والذهب والفضة")+`
+  <section class="card stack">
+    <div class="grid2"><label class="field">العملة<select id="zkCur" data-zk="cur">${["دينار","ريال","درهم","جنيه","ليرة","دولار"].map(x=>`<option ${z.cur===x?"selected":""}>${x}</option>`).join("")}</select></label>${f("zkCash","cash","النقود والمدخرات")}</div>
+    <div class="grid2">${f("zkGold","gold","الذهب بالغرام")}<label class="field">عيار الذهب<select id="zkKarat" data-zk="karat">${["24","22","21","18"].map(x=>`<option value="${x}" ${z.karat===x?"selected":""}>عيار ${AR(+x)}</option>`).join("")}</select></label></div>
+    <div class="grid2">${f("zkGp","gp","سعر غرام الذهب عيار ٢٤")}${f("zkSilver","silver","الفضة بالغرام")}</div>
+    <div class="grid2">${f("zkSp","sp","سعر غرام الفضة")}${f("zkRecv","recv","ديون لك يُرجى سدادها")}</div>
+    ${f("zkDebt","debt","ديون عليك حان سدادها")}
+  </section>
+  <section class="card stack" id="zkOut">${zkOut()}</section>
+  <p class="hint" style="margin:0">تجب الزكاة إذا بلغ المال النصاب ومرّ عليه عام هجري كامل. وفي زكاة الذهب المستعمل للزينة خلاف بين العلماء، فاسأل أهل العلم عن حالتك. اعرف سعر الغرام اليوم من مصدر موثوق.</p>`;
+}
+
+/* ---- home: Ramadan and Sunnah-fast reminders ---- */
+function ramadanCd(){
+  const c=city(),now=new Date(),pt=prayerTimes(now,c,S.settings.hanafi);let tg,lbl;
+  if(now<pt.fajr){tg=pt.fajr;lbl="على الإمساك"}else if(now<pt.maghrib){tg=pt.maghrib;lbl="على الإفطار"}else{const tm=new Date(now);tm.setDate(tm.getDate()+1);tg=prayerTimes(tm,c,S.settings.hanafi).fajr;lbl="على الإمساك"}
+  const mins=Math.max(0,Math.round((tg-now)/6e4)),h=Math.floor(mins/60),m=mins%60;
+  return`باقٍ ${lbl}: ${h?AR(h)+" س و":""}${AR(m)} د`;
+}
+function ramadanCard(){
+  const t=hToday();if(!t||t.h.m!==9)return"";
+  const c=city(),pt=prayerTimes(new Date(),c,S.settings.hanafi);
+  return`<section class="card ramadan"><div class="row"><b>رمضان كريم · اليوم ${AR(t.h.d)} من رمضان</b><span style="font-size:.8rem;opacity:.75">${c.n}</span></div>
+    <div class="rgrid"><div><span>الإمساك (الفجر)</span><b>${fmtTime(pt.fajr,c.tz)}</b></div><div><span>الإفطار (المغرب)</span><b>${fmtTime(pt.maghrib,c.tz)}</b></div></div>
+    <div id="rcd" class="hero-cd" style="text-align:center">${ramadanCd()}</div></section>`;
+}
+function fastBanner(){
+  const a=hDays(),t=a.find(x=>x.i===0),tm=a.find(x=>x.i===1);if(!t)return"";
+  const rt=fastReasons(t),special=tm?fastReasons(tm).filter(x=>x!=="الاثنين"&&x!=="الخميس"):[];
+  if(rt.length&&!day().sunan.fast)return`<div class="banner"><span style="font-size:1.5rem" aria-hidden="true">🌙</span><div><b>يُسنّ صيام اليوم</b><br><span class="hint">${rt.join("، ")}</span></div><button class="btn pri" data-act="fastToggle">أنا صائم</button></div>`;
+  if(special.length)return`<div class="banner"><span style="font-size:1.5rem" aria-hidden="true">🌙</span><div><b>غدًا يُسنّ صيامه</b><br><span class="hint">${special.join("، ")} · لا تنسَ النية والسحور</span></div></div>`;
+  return"";
+}
+const THEMES=[["auto","تلقائي حسب الهاتف"],["light","فاتح"],["dark","داكن"]];
+function applyTheme(){if(IN_CLAUDE)return;const t=S.settings.theme,r=document.documentElement;if(t==="light"||t==="dark")r.dataset.theme=t;else delete r.dataset.theme}
+
+const VIEWS={today:viewToday,adhkar:viewAdhkar,quran:viewQuran,tasbeeh:viewTasbeeh,tadabbur:viewTadabbur,guide:viewGuide,
+  more:viewMore,names:viewNames,qibla:viewQibla,events:viewEvents,fasting:viewFasting,zakat:viewZakat};
 function render(){
   renderTop();renderTabs();
   const v=$("#view");v.innerHTML=VIEWS[ui.tab]();
@@ -1038,7 +1421,7 @@ function render(){
   if(ui.tab==="tasbeeh")paintBead();
   if(ui.sheet)renderSheet();
 }
-function go(tab){if(!VIEWS[tab])tab="today";if(tab!=="quran"&&player.on)stopAudio();if(tab==="quran"&&ui.tab==="quran"&&ui.qv==="read"){ui.qv="index"}ui.tab=tab;ui.confirm=null;render();const v=$("#view");v.classList.remove("view-enter");void v.offsetWidth;v.classList.add("view-enter");window.scrollTo(0,0);try{history.replaceState(null,"","#"+tab)}catch(e){}}
+function go(tab){if(!VIEWS[tab])tab="today";if(tab!=="quran"&&player.on)stopAudio();if(tab!=="qibla")stopCompass();if(tab==="quran"&&ui.tab==="quran"&&ui.qv==="read"){ui.qv="index"}ui.tab=tab;ui.confirm=null;render();const v=$("#view");v.classList.remove("view-enter");void v.offsetWidth;v.classList.add("view-enter");window.scrollTo(0,0);try{history.replaceState(null,"","#"+tab)}catch(e){}}
 
 /* =================== profile sheet =================== */
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
@@ -1070,7 +1453,7 @@ function waText(scope){
     L.push(`التاريخ: ${dateLabel(k)}`,line);
     L.push(`🕌 الصلوات: ${AR(st.p)}/٥${st.j?` (منها ${AR(st.j)} في جماعة)`:""}`);
     PRAYERS.forEach(([id,nm])=>L.push(`   ${pr[id]?"✅":"⬜"} ${nm}${pr[id]===2?" · جماعة":""}`));
-    const sn=[...SUNAN,["kahf","سورة الكهف"]].filter(([id])=>m[id]).map(([,n])=>n);
+    const sn=[...SUNAN,["kahf","سورة الكهف"],["fast","صيام"]].filter(([id])=>m[id]).map(([,n])=>n);
     if(sn.length)L.push(`✨ السنن: ${sn.join("، ")}`);
     const am=adhkarProgress("am",d),pm=adhkarProgress("pm",d);
     L.push(`🤲 أذكار الصباح: ${AR(am.done)}/${AR(am.total)}${am.done===am.total?" ✅":""}`,`🌙 أذكار المساء: ${AR(pm.done)}/${AR(pm.total)}${pm.done===pm.total?" ✅":""}`);
@@ -1141,6 +1524,7 @@ function renderSheet(){
       <div class="grid2">
         <label class="field">المدينة<select id="setCity" data-act="setCity">${Object.entries(CITIES).map(([k,v])=>`<option value="${k}" ${k===S.settings.city?"selected":""}>${v.n}</option>`).join("")}</select></label>
         <label class="field">حساب العصر<select id="setAsr" data-act="setAsr"><option value="0" ${!S.settings.hanafi?"selected":""}>الجمهور (المِثل)</option><option value="1" ${S.settings.hanafi?"selected":""}>الحنفي (المِثلان)</option></select></label>
+        ${IN_CLAUDE?"":`<label class="field">المظهر<select id="setTheme" data-act="setTheme">${THEMES.map(([v,l])=>`<option value="${v}" ${(S.settings.theme||"auto")===v?"selected":""}>${l}</option>`).join("")}</select></label>`}
       </div>
       <p class="hint" style="margin:0">المواقيت محسوبة فلكيًا وقد تختلف دقيقة أو دقيقتين عن تقويم الأوقاف؛ اعتمد التقويم الرسمي عند الاختلاف.</p>
     </section>
@@ -1275,6 +1659,10 @@ document.addEventListener("click",e=>{
     case"pray":d.prayers[id]=((d.prayers[id]||0)+1)%3;persistDay();render();
       if(d.prayers[id]&&PRAYERS.every(([i])=>d.prayers[i]))toast("أتممت الصلوات الخمس اليوم، تقبّل الله");break;
     case"sunnah":d.sunan[id]=!d.sunan[id];persistDay();render();break;
+    case"fastToggle":d.sunan.fast=!d.sunan.fast;persistDay();render();toast(d.sunan.fast?"سُجّل صيامك اليوم، تقبّل الله":"أُلغي تسجيل الصيام");break;
+    case"qada":{const q=qada(),k=el.dataset.k;q[k]=Math.max(0,(q[k]||0)+(+el.dataset.n));persist("settings");render();break}
+    case"compass":startCompass();break;
+    case"myLoc":useMyLocation();break;
     case"nextHadith":ui.hadithOff++;render();break;
     case"adk":ui.adk=el.dataset.k;render();break;
     case"adkMode":ui.adkMode=el.dataset.v;saveUi();render();break;
@@ -1334,6 +1722,7 @@ document.addEventListener("change",e=>{
   const el=e.target,a=el.dataset.act;if(!a)return;
   if(a==="setCity"){S.settings.city=el.value;persist("settings");scheduleNotifs();render()}
   if(a==="setAsr"){S.settings.hanafi=el.value==="1";persist("settings");scheduleNotifs();render()}
+  if(a==="setTheme"){S.settings.theme=el.value;applyTheme();persist("settings")}
   if(a==="target"){S.settings.target=+el.value;persist("settings");render()}
   if(a==="qTafsir"){qs().tafsir=el.value;persist("settings");ui.rd.key="";loadReader();render()}
   if(a==="qReciter"){qs().reciter=el.value;persist("settings");if(player.on)stopAudio()}
@@ -1341,9 +1730,11 @@ document.addEventListener("change",e=>{
   if(a==="qTrans"){qs().trans=el.checked;persist("settings");ui.rd.key="";loadReader();render()}
   if(a==="tdb"){const d=day(),id=el.dataset.id;d.tdb=el.checked?[...new Set([...d.tdb,id])]:d.tdb.filter(x=>x!==id);persistDay()}
 });
-let searchT=null;
+let searchT=null,zkT=null;
 document.addEventListener("input",e=>{
   if(e.target.id==="qSearch"){ui.qSearch=e.target.value;clearTimeout(searchT);searchT=setTimeout(()=>{render();const s=$("#qSearch");if(s){s.focus();s.setSelectionRange(s.value.length,s.value.length)}},250)}
+  if(e.target.id==="nmSearch"){ui.nmQ=e.target.value;clearTimeout(searchT);searchT=setTimeout(()=>{render();const s=$("#nmSearch");if(s){s.focus();s.setSelectionRange(s.value.length,s.value.length)}},250)}
+  if(e.target.dataset&&e.target.dataset.zk){zk()[e.target.dataset.zk]=e.target.value;saveLocal();clearTimeout(zkT);zkT=setTimeout(()=>persist("settings"),700);const o=$("#zkOut");if(o)o.innerHTML=zkOut()}
 });
 document.addEventListener("submit",e=>{
   const id=e.target.id;
@@ -1469,8 +1860,9 @@ function downloadIcs(){
 /* =================== boot =================== */
 const hsh=(location.hash||"").slice(1);if(VIEWS[hsh])ui.tab=hsh;
 let lastKey=todayKey();
+applyTheme();
 render();
-setInterval(()=>{if(todayKey()!==lastKey){lastKey=todayKey();ui.adkIdx={};render();scheduleNotifs()}else{const cd=$("#cd");if(cd)cd.textContent=cdText()}},30000);
+setInterval(()=>{if(todayKey()!==lastKey){lastKey=todayKey();ui.adkIdx={};render();scheduleNotifs()}else{const cd=$("#cd");if(cd)cd.textContent=cdText();const rc=$("#rcd");if(rc)rc.textContent=ramadanCd()}},30000);
 if(!getSession())showLogin();
 identify().then(()=>{
   const s=getSession();
