@@ -1,5 +1,5 @@
 // وِردي — يجعل التطبيق يفتح بلا إنترنت، ويجلب أحدث نسخة عند توفر الاتصال.
-const CACHE = 'wirdi-v5';
+const CACHE = 'wirdi-v6';
 const QCACHE = 'wirdi-quran-v1'; // Mushaf text and tafsir: saved once, then readable offline
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
